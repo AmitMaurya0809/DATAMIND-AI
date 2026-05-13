@@ -1,0 +1,157 @@
+/* frontend/src/components/ChartGrid.module.css */
+.grid {
+  display: grid;
+  gap: 1px;
+  background: var(--border);
+  border-top: 1px solid var(--border);
+}
+
+.card {
+  background: var(--bg-2);
+  padding: 16px;
+}
+
+.card.full { grid-column: 1 / -1; }
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.chartType {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(59,130,246,0.1);
+  padding: 2px 7px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.chartTitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-1);
+  flex: 1;
+}
+
+.fullscreenBtn {
+  background: none;
+  color: var(--text-3);
+  padding: 4px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  transition: all var(--transition);
+}
+.fullscreenBtn:hover { color: var(--accent); background: var(--surface); }
+
+.chartWrap { min-height: 220px; }
+
+.desc {
+  font-size: 11.5px;
+  color: var(--text-3);
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+/* Recharts customizations */
+:global(.recharts-cartesian-axis-line),
+:global(.recharts-cartesian-axis-tick-line) { stroke: var(--border) !important; }
+:global(.recharts-legend-item-text) { color: var(--text-2) !important; font-size: 12px !important; }
+:global(.recharts-tooltip-cursor) { fill: rgba(255,255,255,0.03) !important; }
+
+/* Custom tooltip */
+.tooltip {
+  background: var(--bg-1);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  box-shadow: var(--shadow);
+  min-width: 140px;
+}
+
+.tooltipLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-1);
+  margin-bottom: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+}
+
+.tooltipDot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tooltipKey { font-size: 11.5px; color: var(--text-2); flex: 1; }
+.tooltipVal { font-size: 12px; color: var(--text-0); font-weight: 600; font-family: var(--font-mono); }
+
+/* Fullscreen modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(6px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+.modalCard {
+  background: var(--bg-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 900px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  animation: bounceIn 0.3s ease;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-3);
+}
+
+.modalHeader h3 { font-size: 14px; font-weight: 600; color: var(--text-0); }
+
+.closeBtn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all var(--transition);
+}
+.closeBtn:hover { background: var(--red); color: #fff; border-color: var(--red); }
+
+.modalChart { padding: 20px; height: 380px; }
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr !important; }
+}

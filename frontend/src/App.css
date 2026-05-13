@@ -1,0 +1,22 @@
+
+.app {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-0);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  transition: margin-left var(--transition);
+}
+
+.withSidebar {
+  margin-left: 280px;
+}
+
+@media (max-width: 768px) {
+  .withSidebar {
+    margin-left: 0;
+  }
+}

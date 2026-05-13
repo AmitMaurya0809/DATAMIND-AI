@@ -1,0 +1,93 @@
+/* frontend/src/components/FileUpload.module.css */
+.zone {
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zone:hover, .zone.dragging {
+  border-color: var(--accent);
+  background: rgba(59,130,246,0.05);
+}
+
+.zone.uploading { pointer-events: none; opacity: 0.8; }
+
+.fileInput { display: none; }
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-3);
+  font-size: 12.5px;
+}
+.inner svg { flex-shrink: 0; }
+.zone:hover .inner, .zone.dragging .inner { color: var(--accent); }
+
+.subHint {
+  font-size: 11px;
+  color: var(--text-3);
+  opacity: 0.7;
+}
+
+.uploadingInner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--accent);
+}
+
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(59,130,246,0.25);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.error {
+  font-size: 11.5px;
+  color: var(--red);
+  margin-top: 6px;
+  text-align: center;
+}
+
+/* Active file state */
+.active {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(16,185,129,0.08);
+  border: 1px solid rgba(16,185,129,0.25);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--accent-3);
+}
+
+.active svg { flex-shrink: 0; }
+.active span { font-weight: 500; }
+
+.meta {
+  font-size: 11.5px;
+  color: var(--text-3);
+  margin-left: 4px;
+  font-weight: 400 !important;
+}
+
+.clearBtn {
+  background: none;
+  color: var(--text-3);
+  font-size: 13px;
+  margin-left: auto;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all var(--transition);
+}
+.clearBtn:hover { color: var(--red); background: rgba(239,68,68,0.1); }

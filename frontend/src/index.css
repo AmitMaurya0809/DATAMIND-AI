@@ -1,0 +1,209 @@
+/* ── Google Fonts ─────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THEME VARIABLES — 5 themes: dark | light | blue | purple | forest
+══════════════════════════════════════════════════════════════════════════ */
+
+/* 1 ── DARK (default) */
+:root, [data-theme="dark"] {
+  --bg:       #060b14;
+  --bg2:      #0a1120;
+  --bg3:      #0f1929;
+  --surface:  #131e30;
+  --surface2: #182538;
+  --border:   #1c2d42;
+  --border2:  #243550;
+  --accent:   #3b82f6;
+  --accent2:  #8b5cf6;
+  --accent-h: #60a5fa;
+  --green:    #10b981;
+  --yellow:   #f59e0b;
+  --red:      #ef4444;
+  --text:     #eef4ff;
+  --text2:    #94a3b8;
+  --text3:    #475569;
+  --shadow:   0 4px 24px rgba(0,0,0,0.4);
+  --sidebar-bg: #080e1a;
+  --card-bg:    #0f1929;
+  --input-bg:   #060b14;
+  --btn-text:   #ffffff;
+  color-scheme: dark;
+}
+
+/* 2 ── LIGHT */
+[data-theme="light"] {
+  --bg:       #f0f4ff;
+  --bg2:      #ffffff;
+  --bg3:      #f8faff;
+  --surface:  #ffffff;
+  --surface2: #f0f4ff;
+  --border:   #e2e8f0;
+  --border2:  #cbd5e1;
+  --accent:   #2563eb;
+  --accent2:  #7c3aed;
+  --accent-h: #1d4ed8;
+  --green:    #16a34a;
+  --yellow:   #d97706;
+  --red:      #dc2626;
+  --text:     #0f172a;
+  --text2:    #475569;
+  --text3:    #94a3b8;
+  --shadow:   0 4px 24px rgba(0,0,0,0.08);
+  --sidebar-bg: #1e3a5f;
+  --card-bg:    #ffffff;
+  --input-bg:   #f8faff;
+  --btn-text:   #ffffff;
+  color-scheme: light;
+}
+
+/* 3 ── OCEAN BLUE */
+[data-theme="blue"] {
+  --bg:       #030d1a;
+  --bg2:      #041222;
+  --bg3:      #061830;
+  --surface:  #071e3d;
+  --surface2: #0a2550;
+  --border:   #0d3060;
+  --border2:  #1a4a80;
+  --accent:   #00b4ff;
+  --accent2:  #0ea5e9;
+  --accent-h: #38bdf8;
+  --green:    #06d6a0;
+  --yellow:   #ffd60a;
+  --red:      #ff4757;
+  --text:     #e0f2fe;
+  --text2:    #7dd3fc;
+  --text3:    #0369a1;
+  --shadow:   0 4px 24px rgba(0,180,255,0.15);
+  --sidebar-bg: #020c18;
+  --card-bg:    #061830;
+  --input-bg:   #030d1a;
+  --btn-text:   #030d1a;
+  color-scheme: dark;
+}
+
+/* 4 ── PURPLE GALAXY */
+[data-theme="purple"] {
+  --bg:       #08031a;
+  --bg2:      #0d0526;
+  --bg3:      #130833;
+  --surface:  #180a40;
+  --surface2: #200f55;
+  --border:   #2d1572;
+  --border2:  #4020a0;
+  --accent:   #a855f7;
+  --accent2:  #ec4899;
+  --accent-h: #c084fc;
+  --green:    #34d399;
+  --yellow:   #fbbf24;
+  --red:      #f87171;
+  --text:     #f3e8ff;
+  --text2:    #c084fc;
+  --text3:    #6d28d9;
+  --shadow:   0 4px 24px rgba(168,85,247,0.2);
+  --sidebar-bg: #060214;
+  --card-bg:    #130833;
+  --input-bg:   #08031a;
+  --btn-text:   #ffffff;
+  color-scheme: dark;
+}
+
+/* 5 ── FOREST GREEN */
+[data-theme="forest"] {
+  --bg:       #020e08;
+  --bg2:      #041410;
+  --bg3:      #071c14;
+  --surface:  #0a241a;
+  --surface2: #0d2e20;
+  --border:   #123d28;
+  --border2:  #1a5a38;
+  --accent:   #10b981;
+  --accent2:  #06d6a0;
+  --accent-h: #34d399;
+  --green:    #4ade80;
+  --yellow:   #fbbf24;
+  --red:      #f87171;
+  --text:     #ecfdf5;
+  --text2:    #6ee7b7;
+  --text3:    #065f46;
+  --shadow:   0 4px 24px rgba(16,185,129,0.15);
+  --sidebar-bg: #010a06;
+  --card-bg:    #071c14;
+  --input-bg:   #020e08;
+  --btn-text:   #010a06;
+  color-scheme: dark;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   BASE STYLES
+══════════════════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar            { width: 5px; height: 5px; }
+::-webkit-scrollbar-track      { background: transparent; }
+::-webkit-scrollbar-thumb      { background: var(--border2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover{ background: var(--accent); }
+
+/* ── Typography ────────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5 { line-height: 1.3; font-weight: 700; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+button { font-family: inherit; cursor: pointer; border: none; outline: none; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Inputs ────────────────────────────────────────────────────────────── */
+input, textarea, select {
+  font-family: inherit;
+  background: var(--input-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  outline: none;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+
+/* ── Utility ───────────────────────────────────────────────────────────── */
+.glass {
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+.gradient-text {
+  background: linear-gradient(135deg, var(--text), var(--accent-h));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.accent-gradient {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+}
+
+/* ── Animations ────────────────────────────────────────────────────────── */
+@keyframes fadeIn     { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideIn    { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes pulse      { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+@keyframes spin       { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes bounceIn   { 0% { transform: scale(0.85); opacity: 0; } 60% { transform: scale(1.03); } 100% { transform: scale(1); opacity: 1; } }
+
+.fade-in   { animation: fadeIn   0.3s ease both; }
+.slide-in  { animation: slideIn  0.25s ease both; }
+.bounce-in { animation: bounceIn 0.3s ease both; }
+
+/* ── Theme-specific light mode card adjustments ────────────────────────── */
+[data-theme="light"] .recharts-cartesian-grid line { stroke: #e2e8f0; }
+[data-theme="light"] .recharts-text { fill: #64748b !important; }

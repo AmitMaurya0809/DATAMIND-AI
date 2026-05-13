@@ -1,0 +1,148 @@
+/* frontend/src/pages/HistoryPage.module.css */
+.page {
+  display: flex;
+  height: 100vh;
+  background: var(--bg-0);
+}
+
+.sidebar {
+  width: 280px;
+  min-width: 280px;
+  background: var(--bg-1);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sideHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 16px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sideHeader h2 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-0);
+}
+
+.count {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-3);
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-family: var(--font-mono);
+}
+
+.empty, .placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 12px;
+  color: var(--text-3);
+  font-size: 13.5px;
+  padding: 40px 20px;
+  text-align: center;
+}
+.emptyIcon { opacity: 0.4; margin-bottom: 4px; }
+
+.sessionList { overflow-y: auto; flex: 1; }
+
+.sessionItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  text-align: left;
+  transition: background var(--transition);
+  cursor: pointer;
+}
+.sessionItem:hover { background: var(--surface); }
+.sessionItem.selected { background: rgba(59,130,246,0.08); border-left: 2px solid var(--accent); }
+
+.sessionInfo { flex: 1; min-width: 0; }
+.sessionQuery { font-size: 13px; color: var(--text-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 3px; }
+.sessionDate { font-size: 11px; color: var(--text-3); }
+
+.deleteBtn {
+  background: none;
+  color: var(--text-3);
+  padding: 4px;
+  border-radius: 4px;
+  opacity: 0;
+  transition: all var(--transition);
+}
+.sessionItem:hover .deleteBtn { opacity: 1; }
+.deleteBtn:hover { color: var(--red); background: rgba(239,68,68,0.1); }
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 12px;
+  color: var(--text-2);
+}
+
+.spinner {
+  width: 20px; height: 20px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.msgList { display: flex; flex-direction: column; gap: 20px; }
+
+.msgWrap { display: flex; flex-direction: column; gap: 8px; }
+
+.msgQuery {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.qLabel {
+  width: 24px; height: 24px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.msgQuery p { font-size: 13.5px; color: var(--text-0); flex: 1; }
+
+.msgDate { font-size: 11px; color: var(--text-3); white-space: nowrap; }
+
+@media (max-width: 768px) {
+  .page { flex-direction: column; }
+  .sidebar { width: 100%; min-width: unset; max-height: 35vh; border-right: none; border-bottom: 1px solid var(--border); }
+}
